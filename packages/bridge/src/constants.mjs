@@ -31,6 +31,7 @@ const COMPANY_API_URLS = {
   // https://api.taqnyat.sa/v1/messages?bearerTokens=ab8b66d58fcd96afdd1283cf6403f5b3&sender=Centralcare&recipients=966565658140&body=Test
   TAQNYAT_PRODUCTION: "https://api.taqnyat.sa/v1/messages",
   TAQNYAT_WHATSAPP_PRODUCTION: "https://api.taqnyat.sa/wa/v2/messages/",
+  TAQNYAT_WHATSAPP_MEDIA: "https://api.taqnyat.sa/wa/v2/media/",
   JAWALY_4_WHATSAPP_PRODUCTION:
     "https://api-users.4jawaly.com/api/v1/whatsapp/415",
   MORA_SA_PRODUCTION: "https://www.mora-sa.com/api/v1/sendsms",
