@@ -3,7 +3,13 @@
  * Server index file.
  *
  */
-import { join } from "path";
+import dotenv from "dotenv";
+import { join, dirname } from "path";
+import { fileURLToPath } from "url";
+const __dirname = dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: join(__dirname, "../../../.env") });
+dotenv.config({ path: join(__dirname, "../.env") });
+dotenv.config();
 import chalk from "chalk";
 import isOnline from "is-online";
 import {
