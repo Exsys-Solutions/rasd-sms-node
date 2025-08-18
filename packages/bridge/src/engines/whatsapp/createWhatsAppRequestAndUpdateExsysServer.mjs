@@ -7,6 +7,10 @@ import { camelCaseFirstLetter } from "@exsys-server/helpers";
 import { COMPANY_API_URLS, CERTIFICATE_NAMES } from "../../constants.mjs";
 import createAxiosPostRequest from "../../helpers/createAxiosPostRequest.mjs";
 import postCompanyDataResponseToExsysDB from "../../helpers/postCompanyDataResponseToExsysDB.mjs";
+import { writeFile } from "fs/promises";
+import { join } from "path";
+import getRemoteFilePathData from "../../helpers/getRemoteFilePathData.mjs";
+import optimizePdfWithGhostscript from "../../helpers/optimizePdfWithGhostscript.mjs";
 
 const { MOTTASL, TAQNYAT_WHATSAPP, JAWALY_4_WHATSAPP } = CERTIFICATE_NAMES;
 
@@ -73,6 +77,73 @@ const variablesMap = {
   },
 };
 
+const sanitizeFilename = (name) =>
+  String(name || "file.pdf")
+    .replace(/[\/\\]+/g, "_")
+    .replace(/[\s]+/g, "_");
+
+const maybeOptimizeAndHostPdf = async (bodyData) => {
+  try {
+    const components = bodyData?.components || [];
+    const header = components.find(
+      (c) => c && String(c.type || "").toLowerCase() === "header"
+    );
+    const params = header?.parameters || [];
+    const docParam = params.find(
+      (p) =>
+        p &&
+        String(p.type || "").toLowerCase() === "document" &&
+        p.document &&
+        p.document.link
+    );
+
+    if (!docParam) return;
+
+    const { link, filename } = docParam.document;
+    const safeName = sanitizeFilename(filename || "document.pdf");
+
+    // Get configuration from environment variables with fallbacks
+    const baseUrl = process.env.PUBLIC_BASE_URL || "http://136.243.62.235:9090";
+    const staticFilesPath =
+      process.env.STATIC_FILES_PATH || "D:\\apex\\images\\exsys\\whatsupFile";
+    const staticFilesUrlPath =
+      process.env.STATIC_FILES_URL_PATH || "i/exsys/whatsupFile";
+
+    // Create the target directory path
+    const targetPath = join(staticFilesPath, safeName);
+
+    const { data: fileBinary } = await getRemoteFilePathData(link);
+    if (!fileBinary) {
+      console.warn(`Failed to download PDF from ${link}`);
+      return;
+    }
+
+    // Write to the configured static files directory
+    await writeFile(targetPath, fileBinary);
+
+    let finalPath = targetPath;
+    try {
+      const optimizedPath = targetPath.replace(/\.pdf$/i, "_optimized.pdf");
+      await optimizePdfWithGhostscript(targetPath, optimizedPath);
+      finalPath = optimizedPath;
+      console.log(`PDF optimized successfully: ${safeName}`);
+    } catch (err) {
+      console.warn(
+        `PDF optimization failed for ${safeName}, using original: ${err.message}`
+      );
+    }
+
+    const finalFileName = finalPath.split("/").pop().split("\\").pop();
+    const publicLink = `${baseUrl}/${staticFilesUrlPath}/${finalFileName}`;
+
+    docParam.document.link = publicLink;
+    docParam.document.filename = finalFileName;
+    console.log(`PDF hosted at: ${publicLink}`);
+  } catch (e) {
+    console.warn("maybeOptimizeAndHostPdf failed:", e?.message);
+  }
+};
+
 const createWhatsAppRequestAndUpdateExsysServer = async ({
   bodyData,
   companySiteRequestOptions,
@@ -81,6 +152,10 @@ const createWhatsAppRequestAndUpdateExsysServer = async ({
   companyName,
 }) => {
   const { apiUrl, createExsysDataFromResponse } = variablesMap[companyName];
+
+  if (companyName === TAQNYAT_WHATSAPP) {
+    await maybeOptimizeAndHostPdf(bodyData);
+  }
 
   const { response, responseStatus } = await createAxiosPostRequest({
     apiUrl,
