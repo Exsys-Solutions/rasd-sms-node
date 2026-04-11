@@ -62,11 +62,11 @@ const startTadawyApis = async (options) => {
 
       const configPromises = files.map(
         async ({ url, filename }) =>
-          await makeUploadFileRequest(url, filename, headersValues)
+          await makeUploadFileRequest(url, filename, headersValues),
       );
 
       filesUploadedResults = (await Promise.all(configPromises)).filter(
-        Boolean
+        Boolean,
       );
     }
 
