@@ -13,9 +13,9 @@ const CHALK_COLOR = {
 
 const createCmdMessage = ({ type, message }) =>
   console.log(
-    `${chalk.bold.magenta("[exsys-nphies-bridge]:")} ${chalk[CHALK_COLOR[type]](
-      message
-    )}`
+    `${chalk.bold.magenta("[rasd-sms-node]:")} ${chalk[CHALK_COLOR[type]](
+      message,
+    )}`,
   );
 
 export default createCmdMessage;

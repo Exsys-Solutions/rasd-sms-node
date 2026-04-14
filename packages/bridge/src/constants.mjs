@@ -71,7 +71,7 @@ const CERTIFICATE_NAMES = {
 };
 
 const CLI_OPTIONS = {
-  scriptName: "start-exsys-nphies-bridge",
+  scriptName: "start-rasd-sms-node",
   description: "a nodejs bridge to nphies, rasd and tadawy apis",
   helpersKeys: [
     sharedHelperKey,

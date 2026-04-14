@@ -1,5 +1,5 @@
 {
-  "name": "@exsys-server/start-exsys-nphies-bridge",
+  "name": "@exsys-server/start-rasd-sms-node",
   "version": "1.0.0",
   "private": true,
   "author": "ahmed nassar",
@@ -11,7 +11,7 @@
     "src"
   ],
   "bin": {
-    "start-exsys-nphies-bridge": "./bin/start-exsys-nphies-bridge.js"
+    "start-rasd-sms-node": "./bin/start-rasd-sms-node.js"
   },
   "scripts": {
     "start": "node src/index.js"

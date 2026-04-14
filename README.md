@@ -25,8 +25,8 @@ install the project via
 ---------------------------------------------- now you got all installation done --------
 to run the project
 1- crate a batch file (with whatever name you want) like myfile.bat
-2- in that file set this content into => start-exsys-nphies-bridge --ignore-cert
+2- in that file set this content into => start-rasd-sms-node --ignore-cert
 
 ------------------------------------------- our cli options ----------------------------
 in cmd run this command to see all options
-start-exsys-nphies-bridge --h
+start-rasd-sms-node --h
