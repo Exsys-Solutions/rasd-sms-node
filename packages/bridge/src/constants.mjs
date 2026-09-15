@@ -6,7 +6,11 @@
 import { sharedHelperKey } from "@exsys-server/command-line-utils";
 
 const EXSYS_BASE_URL = "http://LOCALHOST:9090/ords/exsys_api";
-const EXSYS_DEV_BASE_URL = "http://136.243.62.235:9090/ords/exsys_api";
+export const SITE_BASE_URL = "http://136.243.62.235:9090";
+// export const SITE_BASE_URL = "https://demop.ex-his.com";
+
+const EXSYS_DEV_BASE_URL = `${SITE_BASE_URL}/ords/exsys_api`;
+
 const RESTART_MS = 60000;
 const RESTART_CALLING_EXSYS_QUERY_MS = 3000;
 
@@ -24,6 +28,7 @@ const COMPANY_API_URLS = {
   MOTTASL_PRODUCTION: "https://api.mottasl.com/v2/message",
   TADAWY_PRODUCTION: "https://waba-v2.360dialog.io/messages",
   TADAWY_MEDIA: "https://waba-v2.360dialog.io/media",
+  TAQNYAT_WHATSAPP_MEDIA: "https://api.taqnyat.sa/wa/v2/media/",
   JAWALY_PRODUCTION: "https://api-sms.4jawaly.com/api/v1/account/area/sms/send",
   BRCITCO_PRODUCTION: "https://www.brcitco-api.com/api/sendsms",
   // https://www.jawalbsms.ws/api.php/sendsms?user=XXXX&pass=XXXX&to=966XXXXXXX&message=XXXX&sender=XXXX

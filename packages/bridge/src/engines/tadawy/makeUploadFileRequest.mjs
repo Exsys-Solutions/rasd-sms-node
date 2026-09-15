@@ -6,33 +6,52 @@
 import { createReadStream } from "fs";
 import { unlink } from "fs/promises";
 import FormData from "form-data";
-import { COMPANY_API_URLS } from "../../constants.mjs";
 import createAxiosPostRequest from "../../helpers/createAxiosPostRequest.mjs";
 import downloadFileAndOptimize from "../../helpers/downloadFileAndOptimize.mjs";
 
-const { TADAWY_MEDIA } = COMPANY_API_URLS;
-
-const makeUploadFileRequest = async (
+const makeUploadFileRequest = async ({
   fileUrl,
   filename,
-  { authorizationKey, authorizationValue },
-) => {
-  const { finalFileName, finalPath } = await downloadFileAndOptimize(
+  authorizationKey,
+  authorizationValue,
+  appendFileType,
+  uploadUrl,
+  messagingProduct,
+  useContentLength,
+}) => {
+  const { finalFileName, finalPath, fileType } = await downloadFileAndOptimize(
     fileUrl,
     filename,
   );
 
   if (finalPath) {
     const formData = new FormData();
-    formData.append("messaging_product", "WHATSAPP");
     formData.append("file", createReadStream(finalPath));
+    formData.append("messaging_product", messagingProduct);
+
+    if (appendFileType && fileType) {
+      formData.append("type", fileType);
+    }
+
+    const contentLength = useContentLength
+      ? await new Promise((resolve, reject) => {
+          formData.getLength((lengthError, length) => {
+            if (lengthError) {
+              reject(lengthError);
+            } else {
+              resolve(length);
+            }
+          });
+        })
+      : undefined;
 
     const { response } = await createAxiosPostRequest({
-      apiUrl: TADAWY_MEDIA,
+      apiUrl: uploadUrl,
       bodyData: formData,
       requestOptions: {
         headers: {
           ...formData.getHeaders(),
+          ...(useContentLength ? { "Content-Length": contentLength } : null),
           [authorizationKey]: authorizationValue,
         },
       },
@@ -54,14 +73,3 @@ const makeUploadFileRequest = async (
 };
 
 export default makeUploadFileRequest;
-
-// const s = await makeUploadFileRequest(
-//   "http://149.102.140.8:7778/reports/rwservlet?server=rep_server_FRHome1+report=D:\\ExsysReports\\LBRESULTALL.rep+userid=EXSYS_API/EXSYS_API@tadawi2020.dyndns.biz:1521/EXSYS+desformat=pdf+DESTYPE=cache+P_ORGANIZATION_NO=03+P_PATIENT_RESULT_NO=23/038817",
-//   "ahmed.pdf",
-//   {
-//     authorizationKey: "D360-API-KEY",
-//     authorizationValue: "tvDPD4ITNenVzIRzBWongnK7AK",
-//   }
-// );
-
-// console.log("s", s);

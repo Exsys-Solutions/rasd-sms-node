@@ -4,7 +4,11 @@
  *
  */
 import { isArrayHasData, isObjectHasData } from "@exsys-server/helpers";
-import { CERTIFICATE_NAMES, RESULTS_FOLDER_PATHS } from "../../constants.mjs";
+import {
+  CERTIFICATE_NAMES,
+  COMPANY_API_URLS,
+  RESULTS_FOLDER_PATHS,
+} from "../../constants.mjs";
 import makeUploadFileRequest from "./makeUploadFileRequest.mjs";
 import createTadawyRequestAndUpdateExsysServer from "./createTadawyRequestAndUpdateExsysServer.mjs";
 import createExsysQueryRequest from "../../helpers/createExsysQueryRequest.mjs";
@@ -55,14 +59,17 @@ const startTadawyApis = async (options) => {
     let filesUploadedResults = [];
 
     if (isArrayHasData(files)) {
-      const headersValues = {
-        authorizationKey: authorization_Key,
-        authorizationValue: authorization_Value,
-      };
-
       const configPromises = files.map(
         async ({ url, filename }) =>
-          await makeUploadFileRequest(url, filename, headersValues),
+          await makeUploadFileRequest({
+            authorizationKey: authorization_Key,
+            authorizationValue: authorization_Value,
+            fileUrl: url,
+            filename,
+            appendFileType: false,
+            messagingProduct: "WHATSAPP",
+            uploadUrl: COMPANY_API_URLS.TADAWY_MEDIA,
+          }),
       );
 
       filesUploadedResults = (await Promise.all(configPromises)).filter(

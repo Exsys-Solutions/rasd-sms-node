@@ -14,10 +14,25 @@ const createAxiosPostRequest = async ({ apiUrl, bodyData, requestOptions }) => {
     response = data;
     responseStatus = status;
   } catch (apiFetchError) {
-    const { response: serverResponse } = apiFetchError || {};
-    const { data: responseData, status } = serverResponse || {};
+    const { response: serverResponse, message, code } = apiFetchError || {};
+    const {
+      data: responseData,
+      status,
+      headers,
+      statusText,
+    } = serverResponse || {};
     responseStatus = status;
     response = responseData;
+
+    // console.error("createAxiosPostRequest error", {
+    //   apiUrl,
+    //   message,
+    //   code,
+    //   status,
+    //   statusText,
+    //   headers,
+    //   responseData,
+    // });
   }
 
   return {

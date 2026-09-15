@@ -39,13 +39,15 @@ const variablesMap = {
   [TAQNYAT_WHATSAPP]: {
     apiUrl: TAQNYAT_WHATSAPP_PRODUCTION,
     createExsysDataFromResponse: (response, responseStatus) => {
-      const { statuses } = response;
+      const { statuses, message, reason } = response;
 
       const { message_id: whatsapp_message_id } = statuses || {};
 
       return {
         status: responseStatus,
         whatsapp_message_id,
+        message,
+        reason,
       };
     },
   },
