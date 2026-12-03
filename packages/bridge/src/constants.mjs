@@ -26,16 +26,19 @@ const COMPANY_API_URLS = {
   RASD_PRODUCTION: "https://api.juleb.com/rasd",
   RASD_PRODUCTION_XML: "https://rsd.sfda.gov.sa/ws",
   MOTTASL_PRODUCTION: "https://api.mottasl.com/v2/message",
-  TADAWY_PRODUCTION: "https://waba-v2.360dialog.io/messages",
-  TADAWY_MEDIA: "https://waba-v2.360dialog.io/media",
+  // TADAWY_PRODUCTION: "https://waba-v2.360dialog.io/messages",
+  // TADAWY_MEDIA: "https://waba-v2.360dialog.io/media",
+
+  TADAWY_PRODUCTION: "http://192.168.28.33:8989/api/v1/messages",
+  TADAWY_MEDIA: "http://192.168.28.33:8989/api/v1/media",
+
   TAQNYAT_WHATSAPP_MEDIA: "https://api.taqnyat.sa/wa/v2/media/",
   JAWALY_PRODUCTION: "https://api-sms.4jawaly.com/api/v1/account/area/sms/send",
   BRCITCO_PRODUCTION: "https://www.brcitco-api.com/api/sendsms",
   // https://www.jawalbsms.ws/api.php/sendsms?user=XXXX&pass=XXXX&to=966XXXXXXX&message=XXXX&sender=XXXX
   JAWALBSMS_PRODUCTION: "https://www.jawalbsms.ws/api.php/sendsms",
   // https://api.taqnyat.sa/v1/messages?bearerTokens=ab8b66d58fcd96afdd1283cf6403f5b3&sender=Centralcare&recipients=966565658140&body=Test
-  // TAQNYAT_PRODUCTION: "https://api.taqnyat.sa/v1/messages",
-  TAQNYAT_PRODUCTION: "http://192.168.28.33:8989/api/v1/messages",
+  TAQNYAT_PRODUCTION: "https://api.taqnyat.sa/v1/messages",
   TAQNYAT_WHATSAPP_PRODUCTION: "https://api.taqnyat.sa/wa/v2/messages/",
   JAWALY_4_WHATSAPP_PRODUCTION:
     "https://api-users.4jawaly.com/api/v1/whatsapp/415",
