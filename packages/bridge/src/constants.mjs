@@ -34,7 +34,8 @@ const COMPANY_API_URLS = {
   // https://www.jawalbsms.ws/api.php/sendsms?user=XXXX&pass=XXXX&to=966XXXXXXX&message=XXXX&sender=XXXX
   JAWALBSMS_PRODUCTION: "https://www.jawalbsms.ws/api.php/sendsms",
   // https://api.taqnyat.sa/v1/messages?bearerTokens=ab8b66d58fcd96afdd1283cf6403f5b3&sender=Centralcare&recipients=966565658140&body=Test
-  TAQNYAT_PRODUCTION: "https://api.taqnyat.sa/v1/messages",
+  // TAQNYAT_PRODUCTION: "https://api.taqnyat.sa/v1/messages",
+  TAQNYAT_PRODUCTION: "http://192.168.28.33:8989/api/v1/messages",
   TAQNYAT_WHATSAPP_PRODUCTION: "https://api.taqnyat.sa/wa/v2/messages/",
   JAWALY_4_WHATSAPP_PRODUCTION:
     "https://api-users.4jawaly.com/api/v1/whatsapp/415",
