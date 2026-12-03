@@ -5,7 +5,7 @@
  */
 import { sharedHelperKey } from "@exsys-server/command-line-utils";
 
-const EXSYS_BASE_URL = "http://LOCALHOST:9090/ords/exsys_api";
+const EXSYS_BASE_URL = "http://LOCALHOST:4200/ords/exsys_api";
 export const SITE_BASE_URL = "http://136.243.62.235:9090";
 // export const SITE_BASE_URL = "https://demop.ex-his.com";
 
